@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  site1-api:
+    build: ./site1-vulnerable
+    volumes:
+      - ./site1-vulnerable:/app
+    ports:
+      - "8000:8000"
+
+  site1-frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./site1-vulnerable/frontend:/app
+      - /app/node_modules
+    ports:
+      - "3001:3000"
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - site1-api
+
+  site2-attacker:
+    image: tiangolo/uvicorn-gunicorn-fastapi:python3.9
+    volumes:
+      - ./site2-attacker:/app
+    ports:
+      - "8001:8001"
+    command: uvicorn attacker:app --host 0.0.0.0 --port 8001

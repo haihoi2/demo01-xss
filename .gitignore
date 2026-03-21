@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.env
+.venv/
+venv/
+ENV/
+
+# Node
+node_modules/
+dist/
+build/
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+*.pid
+*.log
+docker-compose.override.yml
+
+# VSCode
+.vscode/
+.history/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Others
+site1-vulnerable/frontend/package-lock.json
+site1-vulnerable/frontend/.vite/
+site1-vulnerable/frontend/.next/
+site1-vulnerable/frontend/.cache/
+site1-vulnerable/frontend/.parcel-cache/
