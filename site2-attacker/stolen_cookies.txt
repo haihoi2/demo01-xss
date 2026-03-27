@@ -1,2 +1,5 @@
 [2026-03-21 00:58:02.492074] ĐÃ LẤY ĐƯỢC: test_cookie
 [2026-03-21 01:00:48.410310] ĐÃ LẤY ĐƯỢC: demo_cookie
+[2026-03-27 15:25:39.616620] 
+[2026-03-27 15:27:11.144755] COOKIE: ajs_anonymous_id=28799ed5-5568-41fb-8349-c7547b728c65; sessionid=demo-session-123 
+[2026-03-27 15:29:32.278247] TOKEN: Bearer DEMO-TOKEN-123 

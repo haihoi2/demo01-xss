@@ -5,7 +5,13 @@ function App() {
   const [input, setInput] = useState("");
 
   const loadComments = () => {
-    fetch('http://localhost:8000/comments').then(res => res.json()).then(setComments);
+    fetch('http://localhost:8000/comments', {
+      headers: {
+        'Authorization': 'Bearer DEMO-TOKEN-123'
+      }
+    })
+      .then(res => res.json())
+      .then(setComments);
   };
 
   const sendComment = () => {

